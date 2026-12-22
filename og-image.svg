@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f6f4ec"/>
+  <rect x="60" y="60" width="1080" height="510" rx="40" fill="#0e4d36"/>
+  <g transform="translate(140 215)">
+    <rect width="200" height="200" rx="48" fill="#11241d"/>
+    <path d="M100 37a63 63 0 1 0 0 126z" fill="#8ce2b8"/>
+    <path d="M109 37.6a63 63 0 0 1 0 124.8z" fill="#f0b040"/>
+  </g>
+  <text x="400" y="300" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="110" fill="#f0faf4">Splitly</text>
+  <text x="404" y="370" font-family="DM Sans, Arial, sans-serif" font-size="40" fill="#8ce2b8">Split group expenses, minus the awkward math.</text>
+</svg>
