@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Splitly</title>
+    <meta
+      name="description"
+      content="Splitly splits group expenses for trips, roommates and dinners. See who owes whom, settle up in the fewest payments and share a summary on WhatsApp. Free, no sign-up, works offline."
+    />
+    <meta name="theme-color" content="#f6f4ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1511" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Julian Tellez" />
+    <link rel="icon" type="image/svg+xml" href="/splitly/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Splitly — split group expenses" />
+    <meta
+      property="og:description"
+      content="Split costs for trips, roommates and dinners. Fewest payments to settle up, shareable summaries, no account needed."
+    />
+    <meta property="og:url" content="https://djatwz.github.io/splitly/" />
+    <meta property="og:image" content="https://djatwz.github.io/splitly/og-image.svg" />
+    <meta property="og:site_name" content="Splitly" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Splitly — split group expenses" />
+    <meta name="twitter:description" content="Fewest payments to settle up. No sign-up, works offline." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply theme and language before first paint to avoid a flash.
+      (function () {
+        var theme = null;
+        var lang = null;
+        try {
+          theme = localStorage.getItem('splitly:theme');
+          lang = localStorage.getItem('splitly:lang');
+        } catch (e) {}
+        var dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        if (!lang) lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        document.documentElement.lang = lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Splitly needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

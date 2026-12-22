@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: 246 244 236;
+    --surface: 255 254 250;
+    --sunken: 238 235 224;
+    --ink: 17 36 29;
+    --muted: 88 104 96;
+    --line: 224 219 204;
+    --brand: 14 77 54;
+    --brand-ink: 240 250 244;
+    --mint: 140 226 184;
+    --mint-soft: 218 244 229;
+    --owed: 18 122 78;
+    --owes: 196 64 46;
+    --owes-soft: 251 227 220;
+    --sun: 240 176 64;
+    --shadow: 17 36 29;
+
+    --cat-food: #c47a12;
+    --cat-transport: #3a86d0;
+    --cat-lodging: #0e7044;
+    --cat-fun: #e36b8a;
+    --cat-other: #6c5aa8;
+    --cat-settlement: #7c8b84;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: 11 21 17;
+    --surface: 19 33 27;
+    --sunken: 14 26 21;
+    --ink: 233 240 235;
+    --muted: 150 170 159;
+    --line: 39 58 49;
+    --brand: 140 226 184;
+    --brand-ink: 8 36 25;
+    --mint: 140 226 184;
+    --mint-soft: 26 56 43;
+    --owed: 112 218 160;
+    --owes: 255 133 112;
+    --owes-soft: 64 32 27;
+    --sun: 240 190 96;
+    --shadow: 0 0 0;
+
+    --cat-food: #c4851c;
+    --cat-transport: #4689d2;
+    --cat-lodging: #168552;
+    --cat-fun: #d66e8c;
+    --cat-other: #8672c4;
+    --cat-settlement: #7d8d86;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'tnum';
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid rgb(var(--brand));
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl2 border border-line/70 bg-surface shadow-card;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] select-none items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-brand-ink hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-sunken;
+  }
+  .btn-soft {
+    @apply btn bg-mint-soft text-brand hover:brightness-95 dark:text-mint;
+  }
+  .btn-danger {
+    @apply btn text-owes hover:bg-owes-soft;
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink transition hover:bg-sunken active:scale-95;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-mint/40 aria-[invalid=true]:border-owes aria-[invalid=true]:ring-owes/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-sunken px-2.5 py-1 text-xs font-semibold text-ink;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+dialog::backdrop {
+  background: rgb(8 20 15 / 0.5);
+  backdrop-filter: blur(3px);
+}
+dialog[open]::backdrop {
+  animation: fade-in 200ms ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
